@@ -397,11 +397,11 @@ main (production)
 
 ### Public URL
 
-**Live Application**: http://a4a1dd2b0992c4913b025a736bc01858-826309835.us-east-1.elb.amazonaws.com
+The live environment has been taken down; deploy it with the steps above.
 
 ### Accessing the Application
 
-1. Open the URL in your browser
+1. After deploying, run `kubectl get svc ui` and open the `EXTERNAL-IP` address in your browser
 2. You should see the InnovateMart Retail Store homepage
 3. Browse products, add to cart, and test checkout flow
 

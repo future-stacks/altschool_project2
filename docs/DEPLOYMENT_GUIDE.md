@@ -10,10 +10,10 @@ Production-grade Kubernetes deployment on AWS EKS with full CI/CD automation.
 - **Application**: Retail Store Microservices
 
 ## Deployed Resources
-- **Account ID**: 862287594288
+- **Account ID**: <ACCOUNT_ID>
 - **Region**: us-east-1
-- **S3 State Bucket**: innovatemart-tf-state-862287594288
-- **Application URL**: http://a4a1dd2b0992c4913b025a736bc01858-826309835.us-east-1.elb.amazonaws.com
+- **S3 State Bucket**: innovatemart-tf-state-<ACCOUNT_ID>
+- **Application URL**: Live environment taken down; redeploy to get a new URL
 
 ## Developer Access
 Developer credentials available via Terraform outputs:
