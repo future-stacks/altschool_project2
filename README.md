@@ -120,9 +120,9 @@ Before deploying this project, ensure you have:
 | **Worker Nodes** | 2 nodes | t3.small instances |
 | **NAT Gateway** | 1 gateway | us-east-1a |
 | **Internet Gateway** | 1 gateway | Attached to VPC |
-| **S3 Bucket** | innovatemart-tf-state-862287594288 | Terraform state |
+| **S3 Bucket** | innovatemart-tf-state-<ACCOUNT_ID> | Terraform state |
 | **IAM User** | innovatemart-developer | Read-only access |
-| **Account ID** | 862287594288 | us-east-1 region |
+| **Account ID** | <ACCOUNT_ID> | us-east-1 region |
 
 ### Application Components
 
@@ -220,7 +220,6 @@ terraform output developer_secret_access_key
 
 **Example output:**
 ```
-developer_access_key_id = "AKIA4RRCYQMYJGAD4QFQ"
 developer_secret_access_key = <sensitive>
 ```
 
@@ -282,14 +281,14 @@ kubectl scale deployment --replicas=3 # This will fail
 
 ### GitHub Actions Workflow
 
-The project uses GitHub Actions for automated Terraform deployments.
+The project uses GitHub Actions for automated Terraform validation and planning. Changes are applied manually.
 
 ### Workflow Triggers
 
 | Event | Branch | Action |
 |-------|--------|--------|
 | Pull Request | any → main | `terraform plan` (review only) |
-| Push | main | `terraform apply` (auto-deploy) |
+| Push | main | `terraform plan` |
 | Manual | main | Can be triggered from Actions tab |
 
 ### Workflow File Location
@@ -328,19 +327,7 @@ The project uses GitHub Actions for automated Terraform deployments.
          ▼
 ┌─────────────────┐
 │  Terraform Plan │
-│  (on PR)        │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Terraform Apply│
-│  (on main)      │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Deployment     │
-│  Complete ✅    │
+│  (PR and main)  │
 └─────────────────┘
 ```
 
@@ -383,7 +370,7 @@ git commit -m "Deploy via CI/CD"
 git push origin main
 ```
 
-Workflow runs `terraform apply` automatically
+Workflow runs `terraform plan` automatically
 
 #### Step 4: Monitor Workflow
 
@@ -400,7 +387,7 @@ main (production)
   └── feature/update-docs
 ```
 
-- **main**: Production environment (auto-deploys on push)
+- **main**: Production environment (runs plan on push)
 - **feature/**: Development branches (runs plan on PR)
 - **Pull Requests**: Required for merging to main
 
@@ -519,7 +506,7 @@ terraform destroy
 
 ### Step 4: Delete S3 State Bucket (Optional)
 ```bash
-aws s3 rb s3://innovatemart-tf-state-862287594288 --force
+aws s3 rb s3://innovatemart-tf-state-<ACCOUNT_ID> --force
 ```
 
 ### Step 5: Delete IAM Access Keys
@@ -561,7 +548,7 @@ aws eks describe-cluster --name innovatemart-eks --region us-east-1
 #### Issue: Terraform state locked
 ```bash
 # List locks
-aws s3api list-objects-v2 --bucket innovatemart-tf-state-862287594288 --prefix eks/
+aws s3api list-objects-v2 --bucket innovatemart-tf-state-<ACCOUNT_ID> --prefix eks/
 
 # Force unlock (use with caution)
 terraform force-unlock <lock-id>
